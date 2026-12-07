@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dylan Harrell | Data Mining Portfolio</title>
+<style>
+:root{color-scheme:light;--bg:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--base:#c2c2c2;--s1:#257de0;--s2:#f47230;--s3:#00b894;--border:rgba(11,11,11,.10)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--base:#474747;--s1:#338ced;--s2:#e76624;--s3:#00a888;--border:rgba(255,255,255,.10)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--s1)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:5}
+nav .wrap{display:flex;gap:20px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto}
+nav a{color:var(--ink2);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--ink)}
+header.hero{padding:72px 0 40px}
+header.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:0 0 14px;letter-spacing:-.02em}
+header.hero p{font-size:19px;color:var(--ink2);max-width:640px;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0 0 12px;color:var(--ink2);font-size:15px}
+.kpi{font-size:34px;font-weight:700;line-height:1;margin:0}
+.kpil{font-size:13px;color:var(--ink2);margin:4px 0 0}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;border:1px solid var(--border);color:var(--ink2);margin:0 6px 6px 0}
+section.proj{padding:48px 0;border-top:1px solid var(--border)}
+section.proj>.wrap>h2{font-size:30px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--ink2);margin:0 0 24px}
+.blk{margin:28px 0}
+.blk h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);margin:0 0 8px}
+.blk p,.blk li{max-width:760px}
+.blk ul{padding-left:20px;margin:8px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.fig{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+.fig h4{margin:0 0 2px;font-size:15px}
+.fig .cap{margin:0 0 12px;font-size:13px;color:var(--ink2)}
+.fig .note{margin:10px 0 0;font-size:13px;color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--grid)}
+th{color:var(--ink2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
+.verdict{border-left:4px solid var(--s1);background:var(--surface);padding:14px 18px;border-radius:0 12px 12px 0}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bar .tr{height:14px;background:var(--grid);border-radius:0 4px 4px 0;position:relative}
+.bar .f{position:absolute;top:0;height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.bar .f.neg{background:var(--s2);right:50%;border-radius:4px 0 0 4px}
+.bar .f.pos{left:50%}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.bar.c .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--base)}
+.cm{display:grid;gap:2px;font-size:13px;text-align:center}
+.cm div{padding:12px 4px;border-radius:4px}
+.cm .h{color:var(--ink2);padding:4px}
+#skills{padding:48px 0 72px;border-top:1px solid var(--border)}
+#skills h2{margin:0 0 16px;font-size:26px}
+footer{padding:0 0 40px;color:var(--ink2);font-size:13px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Dylan Harrell</b><a href="#about">About</a><a href="#knn">Life Expectancy (KNN)</a><a href="#emissions">Emissions (Logistic)</a><a href="#skills">Toolkit</a></div></nav>
+
+<header class="hero" id="about"><div class="wrap">
+<h1>Data mining projects, explained start to finish.</h1>
+<p>I'm Dylan Harrell. This portfolio covers two projects built in R. Each one states the problem, the data, the methods and why I chose them, the results, the limits, and whether the problem was solved.</p>
+<div class="cards">
+<a class="card" href="#knn" style="text-decoration:none;color:inherit"><h3>Predicting life expectancy groups</h3><p>K-Nearest Neighbors on WHO and UN country data.</p><p class="kpi">81.6%</p><p class="kpil">accuracy on unseen countries (guessing: 54.6%)</p></a>
+<a class="card" href="#emissions" style="text-decoration:none;color:inherit"><h3>Flagging high-emission industries</h3><p>Logistic vs. linear regression on EPA supply chain data.</p><p class="kpi">84.9%</p><p class="kpil">accuracy on held-out industries, 0 impossible probabilities with logistic</p></a>
+</div></div></header>
+
+<section class="proj" id="knn"><div class="wrap">
+<h2>Predicting Life Expectancy Groups with KNN</h2>
+<p class="sub">Classification · R · WHO / UN country data, 2000-2015</p>
+
+<div class="blk"><h3>1 · Problem statement</h3>
+<p>Health organizations need to know which countries are at risk of low life expectancy so they can decide where to send money and support. Life expectancy changes slowly, so predicting it from other health, money and education numbers could spot problems earlier.</p>
+<p>The question: <b>can a country's life expectancy group (Low, Medium or High) be predicted from health, income and education data, and how well does that work on countries the model has never seen?</b> Success meant beating the baseline of always guessing the most common group, with the highest priority on catching truly Low countries (sensitivity), since missing an at-risk country is worse than a false alarm.</p></div>
+
+<div class="blk"><h3>2 · Data</h3>
+<ul>
+<li><b>Source:</b> the Life Expectancy (WHO) dataset on Kaggle by K. Rajarshi, built from World Health Organization and United Nations data.</li>
+<li><b>Description:</b> 2,938 rows by 22 columns, one row per country per year, covering 193 countries from 2000 to 2015. Features include adult mortality, HIV/AIDS deaths, income composition of resources, schooling, BMI, vaccination rates, child thinness, GDP and alcohol use.</li>
+<li><b>Target:</b> life expectancy at birth, split into Low (under 65), Medium (65 to under 75) and High (75 or more). After cleaning: 851 Low, 1,220 Medium and 857 High rows.</li>
+</ul></div>
+
+<div class="blk"><h3>3 · Data mining operations</h3>
+<div class="two">
+<div class="card"><h3>Data wrangling</h3><ul style="margin:0;padding-left:18px;font-size:15px">
+<li>Dropped 10 rows with no life expectancy (2,938 → 2,928).</li>
+<li>Turned impossible zeros in Schooling and Income composition into missing values.</li>
+<li>Used the log of GDP because it is very spread out; left out Population and infant deaths as unreliable.</li>
+<li>Filled missing values with <b>training-set medians only</b>.</li>
+<li>Scaled every feature using the training mean and standard deviation.</li>
+<li><b>Split by country</b>, not by row: 60% train, 20% validation (to pick k), 20% test. Each country appears about 16 times, so a row split would leak and inflate accuracy.</li></ul></div>
+<div class="card"><h3>Modeling</h3><ul style="margin:0;padding-left:18px;font-size:15px">
+<li><b>Algorithm:</b> K-Nearest Neighbors, a supervised classification method.</li>
+<li><b>Tuning:</b> tried k = 1 to 60 on validation countries; best was <b>k = 9</b> (83.7% validation accuracy).</li>
+<li><b>Final fit:</b> train + validation combined, tested once on held-out countries.</li>
+<li><b>Libraries:</b> R with <code>class</code> (knn) and <code>caret</code> (confusionMatrix); base R graphics.</li></ul>
+<p style="font-size:14px;color:var(--ink2);margin:10px 0 0"><b>Why KNN:</b> it classifies a country by the group most of its k most similar countries belong to, which is easy to explain to non-technical decision makers. It needs scaled inputs, which is why scaling was a core step.</p></div>
+</div></div>
+
+<div class="blk"><h3>4 · Model outputs</h3>
+<div class="two">
+<div class="fig"><h4>What moves with life expectancy</h4><p class="cap">Correlation with life expectancy (−1 to 1)</p><div id="corr"></div><p class="note">Income composition (0.89) and schooling (0.78) are the strongest positive links. Adult mortality (−0.70) and HIV/AIDS (−0.59) are the strongest negative.</p></div>
+<div class="fig"><h4>Model vs. simple guessing</h4><p class="cap">Share of test rows, percent</p><div id="perf"></div><p class="note">Test set: 592 rows from countries never used for training or tuning. Kappa 0.69.</p></div>
+</div>
+<div class="two" style="margin-top:16px">
+<div class="fig"><h4>Predicted vs. actual group</h4><p class="cap">Test confusion matrix (rows: predicted, columns: actual)</p><div id="cm1" class="cm" style="grid-template-columns:auto repeat(3,1fr)"></div><p class="note">Most errors land in the neighboring group. Only 1 truly High row was predicted Low, and no truly Low row was predicted High.</p></div>
+<div class="fig"><h4>Accuracy by class</h4><table>
+<tr><th>Class</th><th class="n">Sensitivity</th><th class="n">Specificity</th></tr>
+<tr><td>Low</td><td class="n">89.9%</td><td class="n">94.9%</td></tr>
+<tr><td>Medium</td><td class="n">80.8%</td><td class="n">82.9%</td></tr>
+<tr><td>High</td><td class="n">62.0%</td><td class="n">91.7%</td></tr></table>
+<p class="note">Overall accuracy 81.6% (95% CI 78.2%-84.6%) versus a 54.6% no-information rate.</p></div>
+</div>
+<ul style="margin-top:16px">
+<li><b>Insight:</b> education, income, adult mortality, HIV/AIDS, BMI and child thinness separate the groups most clearly. HIV/AIDS is near zero in most countries but very high in some Low countries.</li>
+<li><b>Insight:</b> developing countries are still about 12 years behind developed ones on average, though both improved from 2000 to 2015.</li>
+<li><b>Recommendation:</b> use the model as an annual early-warning flag, and prioritize education, child nutrition and HIV/AIDS programs where those indicators are weak.</li></ul></div>
+
+<div class="blk"><h3>5 · Limitations</h3><ul>
+<li>The model shows connections, not causes; raising schooling may not directly raise life expectancy.</li>
+<li>Data stops in 2015, before COVID-19, so it needs newer data.</li>
+<li>Median imputation of missing values (GDP, Population and Hepatitis B had many) can hide real differences.</li>
+<li>The model is least sure near the 65 and 75 year cut points, and weakest on the High group (62% sensitivity).</li>
+<li>The data comes from Kaggle, not an official repository such as UCI.</li></ul></div>
+
+<div class="blk"><h3>6 · Was the problem solved?</h3>
+<div class="verdict"><b>Yes, for the stated goal.</b> The model reached 81.6% accuracy against a 54.6% baseline and caught 89.9% of truly Low countries on countries it had never seen, so it works as an early-warning tool. It is a screening aid, not a precise forecaster, especially for the High group and for countries close to a cut point.</div></div>
+</div></section>
+
+<section class="proj" id="emissions"><div class="wrap">
+<h2>Predicting High-Emission Industries: Logistic vs. Linear Regression</h2>
+<p class="sub">Binary classification · R · EPA Supply Chain GHG Emission Factors v1.3</p>
+
+<div class="blk"><h3>1 · Problem statement</h3>
+<p>Every product or service a company buys creates greenhouse gas emissions somewhere in its supply chain. The goal was to predict whether an industry is a <b>high emitter (yes or no)</b> from its sector and the emissions that come from shipping and selling (margins), and to compare two models for the job: linear regression (a straight line) and logistic regression (an S-shaped curve built for yes/no questions).</p>
+<p>Models were judged on accuracy, the share of true high emitters caught, and the number of impossible answers (probabilities below 0% or above 100%).</p></div>
+
+<div class="blk"><h3>2 · Data</h3><ul>
+<li><b>Source:</b> U.S. EPA, Supply Chain Greenhouse Gas Emission Factors v1.3 (NAICS-6), downloaded from Data.gov.</li>
+<li><b>Description:</b> 1,016 U.S. industries. The main value is kg of CO2-equivalent per 2022 dollar spent, plus a margins value for shipping, storing and selling.</li>
+<li><b>Target:</b> high emitter = emissions above the median (0.159 kg per dollar), giving 513 low and 503 high.</li></ul></div>
+
+<div class="blk"><h3>3 · Data mining operations</h3>
+<div class="two">
+<div class="card"><h3>Data wrangling</h3><ul style="margin:0;padding-left:18px;font-size:15px">
+<li>Checked for missing values and duplicates: none found.</li>
+<li>Dropped the constant gas-type and unit columns; shortened column names.</li>
+<li>Grouped two-digit NAICS codes into seven sectors: Agriculture, Mining &amp; Utilities, Construction, Manufacturing, Wholesale &amp; Retail, Transportation, Services.</li>
+<li>Created the 0/1 high-emitter label from the median.</li>
+<li>Random 70/30 split (711 train, 305 test) with a fixed seed.</li></ul></div>
+<div class="card"><h3>Modeling</h3><ul style="margin:0;padding-left:18px;font-size:15px">
+<li><b>Algorithms:</b> linear regression (<code>lm</code>) and logistic regression (<code>glm</code>, binomial), both on sector + margin.</li>
+<li><b>Decision rule:</b> flag as high when predicted chance is 50% or more.</li>
+<li><b>Libraries:</b> base R (<code>lm</code>, <code>glm</code>), <code>knitr</code> for tables.</li></ul>
+<p style="font-size:14px;color:var(--ink2);margin:10px 0 0"><b>Why these:</b> the outcome is yes/no, so logistic regression is the natural fit because its output is always a real probability. Linear regression was included as a comparison to show what changes when a number-predicting model is used on a yes/no outcome.</p></div>
+</div></div>
+
+<div class="blk"><h3>4 · Model outputs</h3>
+<div class="two">
+<div class="fig"><h4>Share of industries that are high emitters</h4><p class="cap">By sector, percent</p><div id="sec"></div><p class="note">Services (16%) and Wholesale &amp; Retail (10%) are mostly low. Manufacturing (72%) is mixed.</p></div>
+<div class="fig"><h4>Linear vs. logistic on the test set</h4><table>
+<tr><th></th><th class="n">Accuracy</th><th class="n">High caught</th><th class="n">Low cleared</th><th class="n">Impossible</th></tr>
+<tr><td>Linear</td><td class="n">84.9%</td><td class="n">85.8%</td><td class="n">84.0%</td><td class="n">17</td></tr>
+<tr><td>Logistic</td><td class="n">84.9%</td><td class="n">85.8%</td><td class="n">84.0%</td><td class="n">0</td></tr></table>
+<p class="note">Linear probabilities ranged from 0.06 to 1.14; logistic stayed between 0.08 and 1.00. 17 of 305 linear answers were above 100%.</p>
+<h4 style="margin-top:16px">Logistic confusion matrix</h4><p class="cap">Rows: actual, columns: predicted</p>
+<div id="cm2" class="cm" style="grid-template-columns:auto repeat(2,1fr);max-width:260px"></div></div>
+</div>
+<ul style="margin-top:16px">
+<li><b>Insight:</b> industry type is the biggest clue. Farming, mining, utilities, construction and transportation are almost always high emitters; services and retail almost always low.</li>
+<li><b>Insight:</b> high emitters also have larger margins on average (0.025 vs. 0.009), consistent with physical goods that must be shipped.</li>
+<li><b>Recommendation:</b> a company could use the logistic model to flag likely high-emitting suppliers and focus reduction efforts there first, with manufacturing reviewed product by product.</li></ul></div>
+
+<div class="blk"><h3>5 · Limitations</h3><ul>
+<li>Many industries share identical emission values because the EPA estimates them as groups, so results show broad patterns, not exact company-level numbers.</li>
+<li>Manufacturing is a mix of high and low emitters, so sector alone cannot classify it well.</li>
+<li>The two models tied on every accuracy measure, so the case for logistic regression rests on valid probabilities, not better accuracy.</li></ul></div>
+
+<div class="blk"><h3>6 · Was the problem solved?</h3>
+<div class="verdict"><b>Yes.</b> Both models classified about 85% of new industries correctly. Logistic regression is the better choice because it never produced a probability outside 0% to 100%, while the linear model did 17 times. The result is a usable screening tool for supplier prioritization, with the grouped-estimate caveat above.</div></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Toolkit</h2>
+<span class="pill">R</span><span class="pill">class (KNN)</span><span class="pill">caret</span><span class="pill">lm / glm</span><span class="pill">knitr</span><span class="pill">Data cleaning &amp; imputation</span><span class="pill">Feature scaling</span><span class="pill">Train / validation / test design</span><span class="pill">Confusion matrices &amp; model evaluation</span><span class="pill">Data visualization</span>
+</div></section>
+<footer><div class="wrap">Sources: Rajarshi, K. (2018), Life Expectancy (WHO), Kaggle; U.S. EPA (2024), Supply Chain GHG Emission Factors v1.3, Data.gov. All figures are from my project reports.</div></footer>
+
+<script>
+function bars(id,rows,opts){opts=opts||{};var el=document.getElementById(id),h='';
+rows.forEach(function(r){var v=r[1],c=opts.centered,w=Math.abs(v)/opts.max*(c?50:100);
+h+='<div class="bar'+(c?' c':'')+'" title="'+r[0]+': '+r[2]+'"><span>'+r[0]+'</span><div class="tr"><div class="f '+(c?(v<0?'neg':'pos'):'')+'" style="width:'+w+'%;'+(r[3]?'background:'+r[3]:'')+'"></div></div><span class="v">'+r[2]+'</span></div>'});
+el.innerHTML=h}
+bars('corr',[["Income composition",.89,"0.89"],["Schooling",.78,"0.78"],["logGDP",.60,"0.60"],["BMI",.58,"0.58"],["Diphtheria",.47,"0.47"],["Polio",.45,"0.45"],["Alcohol",.39,"0.39"],["Thinness 1-19 yrs",-.49,"-0.49"],["HIV/AIDS",-.59,"-0.59"],["Adult mortality",-.70,"-0.70"]],{centered:true,max:1});
+bars('perf',[["Always guess top group",54.6,"54.6%","var(--base)"],["KNN accuracy",81.6,"81.6%"],["Low countries caught",89.9,"89.9%","var(--s3)"]],{max:100});
+bars('sec',[["Construction",100,"100%"],["Mining & Utilities",100,"100%"],["Transportation",98,"98%"],["Agriculture",94,"94%"],["Manufacturing",72,"72%"],["Services",16,"16%"],["Wholesale & Retail",10,"10%"]],{max:100});
+function cm(id,cols,rows,data,max){var el=document.getElementById(id),h='<div class="h"></div>';
+cols.forEach(function(c){h+='<div class="h">'+c+'</div>'});
+rows.forEach(function(r,i){h+='<div class="h" style="text-align:right">'+r+'</div>';
+data[i].forEach(function(v,j){var a=Math.max(.08,v/max),diag=i===j;
+h+='<div style="background:color-mix(in srgb,'+(diag?'var(--s1)':'var(--s2)')+' '+Math.round(a*85)+'%,var(--surface));color:var(--ink);font-weight:'+(diag?700:400)+'" title="'+r+' / '+cols[j]+': '+v+'">'+v+'</div>'})});
+el.innerHTML=h}
+cm('cm1',["Low","Medium","High"],["Pred. Low","Pred. Medium","Pred. High"],[[178,20,0],[19,261,27],[1,42,44]],261);
+cm('cm2',["Pred. 0","Pred. 1"],["Actual 0","Actual 1"],[[126,24],[22,133]],133);
+</script>
+</body>
+</html>
